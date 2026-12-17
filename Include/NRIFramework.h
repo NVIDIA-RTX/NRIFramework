@@ -60,6 +60,7 @@
 #include "Extensions/NRIDeviceCreation.h"
 #include "Extensions/NRIHelper.h"
 #include "Extensions/NRIImgui.h"
+#include "Extensions/NRILegacy.h"
 #include "Extensions/NRILowLatency.h"
 #include "Extensions/NRIMeshShader.h"
 #include "Extensions/NRIRayTracing.h"
@@ -91,6 +92,7 @@ struct NRIInterface
     : public nri::CoreInterface,
       public nri::DescriptorHeapInterface,
       public nri::HelperInterface,
+      public nri::LegacyInterface,
       public nri::LowLatencyInterface,
       public nri::MeshShaderInterface,
       public nri::RayTracingInterface,
@@ -102,11 +104,15 @@ struct NRIInterface
     }
 
     inline bool HasHelper() const {
-        return CalculateAllocationNumber != nullptr;
+        return UploadData != nullptr;
     }
 
     inline bool HasDescriptorHeap() const {
         return CreateDescriptorHeap != nullptr;
+    }
+
+    inline bool HasLegacy() const {
+        return CreateBuffer != nullptr;
     }
 
     inline bool HasLowLatency() const {
