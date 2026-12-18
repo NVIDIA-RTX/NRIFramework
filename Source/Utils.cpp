@@ -32,7 +32,7 @@ constexpr std::array<Shader, 15> gShaderExts = {{
     {"<noimpl>", nri::StageBits::INTERSECTION_SHADER},
     {".rchit.", nri::StageBits::CLOSEST_HIT_SHADER},
     {".rahit.", nri::StageBits::ANY_HIT_SHADER},
-    {"<noimpl>", nri::StageBits::CALLABLE_SHADER},
+    {".rcall.", nri::StageBits::CALLABLE_SHADER},
 }};
 
 //========================================================================================================================
