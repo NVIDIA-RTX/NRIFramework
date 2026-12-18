@@ -86,6 +86,7 @@ constexpr nri::VKBindingOffsets VK_BINDING_OFFSETS = {0, 128, 32, 64}; // see CM
 constexpr uint64_t IMGUI_HOST_DATA_CAPACITY = 1024 * 1024;
 constexpr bool D3D11_ENABLE_COMMAND_BUFFER_EMULATION = false;
 constexpr bool D3D12_DISABLE_ENHANCED_BARRIERS = false;
+constexpr bool VK_ENABLE_SYNCHRONIZATION_VALIDATION = true;
 
 // Include everything for demo purposes
 struct NRIInterface
