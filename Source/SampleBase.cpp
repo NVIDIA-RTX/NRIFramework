@@ -397,6 +397,7 @@ bool SampleBase::InitImgui(nri::Device& device) {
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
     ImGui::StyleColorsDark();
+    ImGui::GetStyle().Colors[ImGuiCol_WindowBg].w = 0.94f;
 
     float contentScale = 1.0f;
     float unused = 0.0f;
