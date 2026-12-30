@@ -115,9 +115,10 @@ struct Material {
     uint32_t normalTexIndex = StaticTexture::FlatNormal;
     uint32_t emissiveTexIndex = StaticTexture::Black;
     AlphaMode alphaMode = AlphaMode::OPAQUE;
-    bool isHair;
-    bool isLeaf;
-    bool isSkin;
+    bool isHair = false;
+    bool isLeaf = false;
+    bool isSkin = false;
+    bool isThinGlass = false;
 
     inline bool IsOpaque() const {
         return alphaMode == AlphaMode::OPAQUE;

@@ -1612,6 +1612,8 @@ bool utils::LoadScene(const std::string& path, Scene& scene, bool allowUpdate) {
         if (material.roughnessMetalnessTexIndex == StaticTexture::Black && (material.emissiveAndRoughnessScale.w != 0.0f || material.baseColorAndMetalnessScale.w != 0.0f))
             material.roughnessMetalnessTexIndex = StaticTexture::White;
 
+        // gltfMaterial.alpha_mode is intentionally ignored because sample assets use BLEND for cutout foliage.
+        // Classify materials using texture alpha and transmission instead
         const Texture* diffuseTexture = scene.textures[material.baseColorTexIndex];
         material.alphaMode = useTransmission ? AlphaMode::TRANSPARENT : diffuseTexture->alphaMode;
 
@@ -1621,24 +1623,15 @@ bool utils::LoadScene(const std::string& path, Scene& scene, bool allowUpdate) {
         material.isLeaf = strstr(materialName, "Foliage") != 0;
         material.isSkin = strstr(materialName, "_skin") != 0;
 
+        // Bistro exterior glass has zero texture alpha but must remain visible to ray tracing
+        if (strstr(materialName, "MASTER_Glass_Exterior")) {
+            material.alphaMode = AlphaMode::TRANSPARENT;
+            material.isThinGlass = true;
+        }
+
         // TODO: remove strange polygon on the window in Kitchen scene
         if (strstr(materialName, "Material_295"))
             material.alphaMode = AlphaMode::OFF;
-
-        /*
-        switch (gltfMaterial.alpha_mode)
-        {
-        case cgltf_alpha_mode_opaque:
-            material.alphaMode = useTransmission ? AlphaMode::OPAQUE : AlphaMode::OPAQUE;
-            break;
-        case cgltf_alpha_mode_mask:
-            material.alphaMode = useTransmission ? AlphaMode::PREMULTIPLIED : AlphaMode::PREMULTIPLIED;
-            break;
-        case cgltf_alpha_mode_blend:
-            material.alphaMode = useTransmission ? AlphaMode::TRANSPARENT : AlphaMode::TRANSPARENT;
-            break;
-        }
-        */
     }
 
     // Set "Instance::allowUpdate" state
